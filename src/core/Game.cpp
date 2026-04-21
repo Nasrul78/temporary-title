@@ -1,4 +1,5 @@
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_surface.h>
 #include <stdexcept>
 
 #include "core/Game.hpp"
@@ -16,7 +17,11 @@ Game::Game() {
     if (!mRenderer)
         throw std::runtime_error(SDL_GetError());
 
-    mSceneManager.push(std::make_unique<TestScene>());
+    SDL_SetRenderDrawBlendMode(mRenderer, SDL_BLENDMODE_BLEND);
+
+    mAssetManager = AssetManager(mRenderer);
+
+    mSceneManager.push(std::make_unique<TestScene>(&mAssetManager));
 
     mRunning = true;
 }
