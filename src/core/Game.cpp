@@ -1,6 +1,8 @@
-#include "core/Game.hpp"
 #include <SDL3/SDL.h>
 #include <stdexcept>
+
+#include "core/Game.hpp"
+#include "scenes/TestScene.hpp"
 
 Game::Game() {
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
@@ -13,6 +15,8 @@ Game::Game() {
     mRenderer = SDL_CreateRenderer(mWindow, nullptr);
     if (!mRenderer)
         throw std::runtime_error(SDL_GetError());
+
+    mSceneManager.push(std::make_unique<TestScene>());
 
     mRunning = true;
 }
@@ -46,6 +50,9 @@ void Game::run() {
         }
 
         render();
+
+        if (mSceneManager.isEmpty())
+            mRunning = false;
     }
 }
 
@@ -60,12 +67,13 @@ void Game::handleEvents() {
     }
 }
 
-void Game::update(float dt) {
-    // TODO: implement game logic
-}
+void Game::update(float dt) { mSceneManager.update(dt); }
 
 void Game::render() {
     SDL_SetRenderDrawColor(mRenderer, 20, 20, 30, 255);
     SDL_RenderClear(mRenderer);
+
+    mSceneManager.render(mRenderer);
+
     SDL_RenderPresent(mRenderer);
 }

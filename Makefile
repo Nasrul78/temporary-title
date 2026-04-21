@@ -1,7 +1,7 @@
 .PHONY: build run clean re
 
 build:
-	cmake -B build -DCMAKE_BUILD_TYPE=Debug
+	cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 	cmake --build build
 
 run: build

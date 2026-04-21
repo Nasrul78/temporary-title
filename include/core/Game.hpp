@@ -1,6 +1,8 @@
 #pragma once
 #include <SDL3/SDL.h>
 
+#include "core/SceneManager.hpp"
+
 class Game {
   public:
     Game();
@@ -16,4 +18,5 @@ class Game {
     SDL_Window* mWindow = nullptr;
     SDL_Renderer* mRenderer = nullptr;
     bool mRunning = false;
+    SceneManager mSceneManager;
 };
