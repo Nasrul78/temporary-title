@@ -1,6 +1,8 @@
 #pragma once
 #include <SDL3/SDL.h>
 
+#include "components/Animator.hpp"
+#include "components/Sprite.hpp"
 #include "core/AssetManager.hpp"
 #include "core/Scene.hpp"
 
@@ -15,5 +17,6 @@ class TestScene : public Scene {
 
   private:
     AssetManager* mAssets = nullptr;
-    SDL_Texture* mTexture = nullptr;
+    Sprite mSprite;
+    Animator mAnimator;
 };

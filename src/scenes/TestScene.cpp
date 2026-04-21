@@ -1,23 +1,30 @@
 #include "scenes/TestScene.hpp"
-#include <iostream>
 
 TestScene::TestScene(AssetManager* assets) : mAssets(assets) {}
 
 void TestScene::onEnter() {
-    std::cout << "TestScene entered\n";
-    mTexture = mAssets->loadTexture("assets/sprites/monster/slime.png");
+    mSprite.texture = mAssets->loadTexture("assets/sprites/monster/slime.png");
+    mSprite.scale = 8.0f;
+    mSprite.dst = {100, 100, 0, 0};
+
+    AnimationClip walk;
+    walk.frameWidth = 16;
+    walk.frameHeight = 16;
+    walk.frameCount = 5;
+    walk.frameDuration = 0.1f;
+    walk.loop = true;
+
+    mAnimator.addClip("walk", walk);
+    mAnimator.play("walk");
 }
 
 void TestScene::handleEvent(SDL_Event& e) {}
 
-void TestScene::update(float dt) {}
+void TestScene::update(float dt) { mAnimator.update(dt, mSprite); }
 
 void TestScene::render(SDL_Renderer* renderer) {
-    if (mTexture) {
-        float w = 16.0f, h = 16.0f;
-        float scale = 8.0f;
-        SDL_FRect src{0.0f, 0.0f, w, h};
-        SDL_FRect dst{100.0f, 100.0f, w * scale, h * scale};
-        SDL_RenderTexture(renderer, mTexture, &src, &dst);
-    }
+    if (!mSprite.texture)
+        return;
+
+    SDL_RenderTexture(renderer, mSprite.texture, &mSprite.src, &mSprite.dst);
 }
