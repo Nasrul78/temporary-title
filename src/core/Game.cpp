@@ -21,7 +21,7 @@ Game::Game() {
 
     mAssetManager = AssetManager(mRenderer);
 
-    mSceneManager.push(std::make_unique<TestScene>(&mAssetManager));
+    mSceneManager.push(std::make_unique<TestScene>(&mInputManager));
 
     mRunning = true;
 }
@@ -62,6 +62,8 @@ void Game::run() {
 }
 
 void Game::handleEvents() {
+    mInputManager.update();
+
     SDL_Event e;
     while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_QUIT)
@@ -69,6 +71,9 @@ void Game::handleEvents() {
         if (e.type == SDL_EVENT_KEY_DOWN)
             if (e.key.scancode == SDL_SCANCODE_ESCAPE)
                 mRunning = false;
+
+        mInputManager.handleEvent(e);
+        mSceneManager.handleEvent(e);
     }
 }
 

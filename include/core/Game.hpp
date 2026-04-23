@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 
 #include "core/AssetManager.hpp"
+#include "core/InputManager.hpp"
 #include "core/SceneManager.hpp"
 
 class Game {
@@ -12,6 +13,7 @@ class Game {
     void run();
 
     AssetManager& getAssets() { return mAssetManager; }
+    InputManager& getInput() { return mInputManager; }
 
   private:
     void handleEvents();
@@ -23,4 +25,5 @@ class Game {
     bool mRunning = false;
     SceneManager mSceneManager;
     AssetManager mAssetManager{nullptr};
+    InputManager mInputManager;
 };
