@@ -3,6 +3,7 @@
 #include <memory>
 #include <vector>
 
+#include "core/AssetManager.hpp"
 #include "core/InputManager.hpp"
 #include "core/Scene.hpp"
 #include "entities/enemies/Enemy.hpp"
@@ -12,7 +13,8 @@
 
 class TestScene : public Scene {
   public:
-    TestScene(InputManager* input, float screenW, float screenH);
+    TestScene(AssetManager* assets, InputManager* input, float screenW,
+              float screenH);
     // TODO: Use AssetManager using real character
     // TestScene(AssetManager* assets, InputManager* input);
 
@@ -30,9 +32,7 @@ class TestScene : public Scene {
     Player mPlayer{384.0f, 272.0f};
     PlayerController mController{&mPlayer, nullptr};
     Camera mCamera{800.0f, 600.0f};
-    // TODO: Use real character sprite instead of placeholder red box
-    // AssetManager* mAssets = nullptr;
-    // SDL_Texture* mTexture = nullptr;
+    AssetManager* mAssets = nullptr;
 
     std::vector<std::unique_ptr<Enemy>> mEnemies;
 };

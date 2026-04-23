@@ -15,7 +15,6 @@ class Enemy : public Character {
     virtual ~Enemy() = default;
 
     void update(float dt) override;
-    void render(SDL_Renderer* renderer, const Camera& camera) override;
 
     void setTarget(float targetX, float targetY);
 

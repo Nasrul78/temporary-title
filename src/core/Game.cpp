@@ -27,8 +27,8 @@ Game::Game() {
 
     mAssetManager = AssetManager(mRenderer);
 
-    mSceneManager.push(
-        std::make_unique<TestScene>(&mInputManager, VIRTUAL_W, VIRTUAL_H));
+    mSceneManager.push(std::make_unique<TestScene>(
+        &mAssetManager, &mInputManager, VIRTUAL_W, VIRTUAL_H));
 
     mRunning = true;
 }

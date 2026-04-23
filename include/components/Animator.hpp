@@ -8,6 +8,7 @@ struct AnimationClip {
     int frameWidth = 0;
     int frameHeight = 0;
     int frameCount = 0;
+    int row = 0;
     float frameDuration = 0.1f;
     bool loop = true;
 };

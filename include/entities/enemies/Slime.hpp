@@ -3,10 +3,9 @@
 
 class Slime : public Enemy {
   public:
-    Slime(float startX, float startY);
+    Slime(float startX, float startY, SDL_Texture* texture);
 
     void update(float dt) override;
-    void render(SDL_Renderer* renderer, const Camera& camera) override;
 
   private:
     float mHopTimer = 0.0f;

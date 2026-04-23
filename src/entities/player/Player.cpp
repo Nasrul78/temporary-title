@@ -6,6 +6,8 @@
 Player::Player(float startX, float startY) {
     x = startX;
     y = startY;
+    w = 32.0f;
+    h = 64.0f;
 }
 
 void Player::setVelocity(float vx, float vy) {

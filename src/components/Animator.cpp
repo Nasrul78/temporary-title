@@ -33,9 +33,7 @@ void Animator::update(float dt, Sprite& sprite) {
         }
     }
 
-    sprite.src = {(float)(mFrame * clip.frameWidth), 0, (float)clip.frameWidth,
+    sprite.src = {(float)(mFrame * clip.frameWidth),
+                  (float)(clip.row * clip.frameHeight), (float)clip.frameWidth,
                   (float)clip.frameHeight};
-
-    sprite.dst.w = clip.frameWidth * sprite.scale;
-    sprite.dst.h = clip.frameHeight * sprite.scale;
 }

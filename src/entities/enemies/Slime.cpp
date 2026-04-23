@@ -1,12 +1,23 @@
 #include "entities/enemies/Slime.hpp"
-#include "world/Camera.hpp"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_render.h>
 
-Slime::Slime(float startX, float startY) {
+Slime::Slime(float startX, float startY, SDL_Texture* texture) {
     x = startX;
     y = startY;
     w = 24.0f;
     h = 20.0f;
+
+    sprite.texture = texture;
+
+    animator.addClip("hop", {.frameWidth = 32,
+                             .frameHeight = 32,
+                             .frameCount = 5,
+                             .row = 0,
+                             .frameDuration = 0.12f,
+                             .loop = true});
+    animator.play("hop");
+
     mStats.hp = 30;
     mStats.maxHP = 30;
     mStats.atk = 5;
@@ -39,14 +50,6 @@ void Slime::update(float dt) {
     } else {
         Enemy::update(dt);
     }
-}
 
-void Slime::render(SDL_Renderer* renderer, const Camera& camera) {
-    float squishY = mHopping ? 0.7f : 1.0f;
-    float squishX = mHopping ? 1.3f : 1.0f;
-
-    SDL_SetRenderDrawColor(renderer, 50, 180, 80, 255);
-    SDL_FRect box{camera.toScreenX(x), camera.toScreenY(y),
-                  w * camera.zoom * squishX, h * camera.zoom * squishY};
-    SDL_RenderFillRect(renderer, &box);
+    animator.update(dt, sprite);
 }
