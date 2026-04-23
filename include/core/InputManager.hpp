@@ -9,7 +9,7 @@ enum class Action {
     MoveRight,
     Interact,
     Attack,
-    Pause
+    Pause,
 };
 
 class InputManager {

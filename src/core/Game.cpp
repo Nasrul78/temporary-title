@@ -1,4 +1,5 @@
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_render.h>
 #include <SDL3/SDL_surface.h>
 #include <stdexcept>
 
@@ -17,11 +18,17 @@ Game::Game() {
     if (!mRenderer)
         throw std::runtime_error(SDL_GetError());
 
+    const float VIRTUAL_W = 480.0f;
+    const float VIRTUAL_H = 270.0f;
+    SDL_SetRenderLogicalPresentation(mRenderer, (int)VIRTUAL_W, (int)VIRTUAL_H,
+                                     SDL_LOGICAL_PRESENTATION_OVERSCAN);
+
     SDL_SetRenderDrawBlendMode(mRenderer, SDL_BLENDMODE_BLEND);
 
     mAssetManager = AssetManager(mRenderer);
 
-    mSceneManager.push(std::make_unique<TestScene>(&mInputManager));
+    mSceneManager.push(
+        std::make_unique<TestScene>(&mInputManager, VIRTUAL_W, VIRTUAL_H));
 
     mRunning = true;
 }
@@ -68,9 +75,15 @@ void Game::handleEvents() {
     while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_QUIT)
             mRunning = false;
-        if (e.type == SDL_EVENT_KEY_DOWN)
+        if (e.type == SDL_EVENT_KEY_DOWN) {
             if (e.key.scancode == SDL_SCANCODE_ESCAPE)
                 mRunning = false;
+            if (e.key.scancode == SDL_SCANCODE_F11) {
+                bool isFullscreen =
+                    SDL_GetWindowFlags(mWindow) & SDL_WINDOW_FULLSCREEN;
+                SDL_SetWindowFullscreen(mWindow, !isFullscreen);
+            }
+        }
 
         mInputManager.handleEvent(e);
         mSceneManager.handleEvent(e);
