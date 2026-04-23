@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "entities/enemies/Slime.hpp"
 #include "scenes/TestScene.hpp"
 
 TestScene::TestScene(InputManager* input, float screenW, float screenH)
@@ -19,6 +20,10 @@ void TestScene::onEnter() {
         (mPlayer.x + mPlayer.w * 0.5f) - (mScreenW * 0.5f) / mCamera.zoom;
     mCamera.y =
         (mPlayer.y + mPlayer.h * 0.5f) - (mScreenH * 0.5f) / mCamera.zoom;
+
+    mEnemies.push_back(std::make_unique<Slime>(300.0f, 200.0f));
+    mEnemies.push_back(std::make_unique<Slime>(400.0f, 350.0f));
+    mEnemies.push_back(std::make_unique<Slime>(150.0f, 300.0f));
 }
 
 void TestScene::handleEvent(SDL_Event& e) {}
@@ -29,10 +34,21 @@ void TestScene::update(float dt) {
 
     mCamera.follow(mPlayer.x + mPlayer.w * 0.5f, mPlayer.y + mPlayer.h * 0.5f,
                    dt);
+
+    for (auto& enemy : mEnemies) {
+        enemy->setTarget(mPlayer.x + mPlayer.w * 0.5f,
+                         mPlayer.y + mPlayer.h * 0.5f);
+        enemy->update(dt);
+    }
 }
 
 void TestScene::render(SDL_Renderer* renderer) {
     renderGrid(renderer);
+
+    for (auto& enemy : mEnemies) {
+        enemy->render(renderer, mCamera);
+    }
+
     mPlayer.render(renderer, mCamera);
 }
 

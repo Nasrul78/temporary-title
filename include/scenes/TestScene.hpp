@@ -1,8 +1,11 @@
 #pragma once
 #include <SDL3/SDL.h>
+#include <memory>
+#include <vector>
 
 #include "core/InputManager.hpp"
 #include "core/Scene.hpp"
+#include "entities/enemies/Enemy.hpp"
 #include "entities/player/Player.hpp"
 #include "entities/player/PlayerController.hpp"
 #include "world/Camera.hpp"
@@ -30,4 +33,6 @@ class TestScene : public Scene {
     // TODO: Use real character sprite instead of placeholder red box
     // AssetManager* mAssets = nullptr;
     // SDL_Texture* mTexture = nullptr;
+
+    std::vector<std::unique_ptr<Enemy>> mEnemies;
 };
