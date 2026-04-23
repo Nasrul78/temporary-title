@@ -1,4 +1,5 @@
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_surface.h>
 #include <stdexcept>
 
 #include "core/Game.hpp"
@@ -16,7 +17,11 @@ Game::Game() {
     if (!mRenderer)
         throw std::runtime_error(SDL_GetError());
 
-    mSceneManager.push(std::make_unique<TestScene>());
+    SDL_SetRenderDrawBlendMode(mRenderer, SDL_BLENDMODE_BLEND);
+
+    mAssetManager = AssetManager(mRenderer);
+
+    mSceneManager.push(std::make_unique<TestScene>(&mInputManager));
 
     mRunning = true;
 }
@@ -57,6 +62,8 @@ void Game::run() {
 }
 
 void Game::handleEvents() {
+    mInputManager.update();
+
     SDL_Event e;
     while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_QUIT)
@@ -64,6 +71,9 @@ void Game::handleEvents() {
         if (e.type == SDL_EVENT_KEY_DOWN)
             if (e.key.scancode == SDL_SCANCODE_ESCAPE)
                 mRunning = false;
+
+        mInputManager.handleEvent(e);
+        mSceneManager.handleEvent(e);
     }
 }
 
